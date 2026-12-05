@@ -1,0 +1,44 @@
+﻿<Window x:Class="Rentel.View.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Rentel.ViewModel"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Window.Resources>
+        <Style x:Key="b1" TargetType="Button">
+            <Setter Property="FontFamily" Value="Arial Black"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontStyle" Value="Italic"/>
+            <Setter Property="FontStretch" Value="Condensed"/>
+        </Style>
+    </Window.Resources>
+    <Window.DataContext>
+        <local:MainViewModel/>
+    </Window.DataContext>
+    <Grid Background="#FFC9E9EA">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="80" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Button Content="欢迎页面" Command="{Binding ShowWelcomeCommand}" Grid.Row="0" Background="#FFC9E9EA" BorderThickness="0" Style="{StaticResource b1}"/>
+            <Button Content="详细信息" Command="{Binding ShowDetailView}" Grid.Row="1" Background="#FFC9E9EA" BorderThickness="0" Style="{StaticResource b1}"/>
+            <Button Content="增加数据" Command="{Binding ShowAddDataView}" Grid.Row="2" Background="#FFC9E9EA" BorderThickness="0" Style="{StaticResource b1}"/>
+        </Grid>
+        <Grid Grid.Column="1"  Background="#FFC9E9EA">
+            <ContentControl  Content="{Binding CurrentView}" />
+        </Grid>
+        
+    </Grid>
+</Window>

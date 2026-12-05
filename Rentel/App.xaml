@@ -1,0 +1,18 @@
+﻿<Application x:Class="Rentel.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:view="clr-namespace:Rentel.View"
+             xmlns:viewModel="clr-namespace:Rentel.ViewModel"
+             StartupUri="View/MainWindow.xaml">
+    <Application.Resources>
+        <DataTemplate DataType="{x:Type viewModel:WelcomeViewModel}">
+            <view:WelcomeView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModel:DetailViewModel}">
+            <view:DetailView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModel:AddDataViewModel}">
+            <view:AddDataView/>
+        </DataTemplate>
+    </Application.Resources>
+</Application>

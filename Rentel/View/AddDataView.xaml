@@ -1,0 +1,41 @@
+﻿<UserControl x:Class="Rentel.View.AddDataView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Rentel.ViewModel"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Width="300 " >
+        <Grid.DataContext>
+            <local:MainViewModel/>
+        </Grid.DataContext>
+        <StackPanel  VerticalAlignment="Center">
+            <Grid>
+                <TextBlock Text="{Binding local}"/>
+                <TextBlock Text="输入日期" VerticalAlignment="Center" Margin="5" FontSize="15"/>
+                <DatePicker  Margin="5" SelectedDate="{Binding addDataViewModel.Date, Mode=OneWayToSource}" Width="200" HorizontalAlignment="Right"/>
+            </Grid>
+        
+            <Grid>
+                <TextBlock Text="输入房号" VerticalAlignment="Center" Margin="5" FontSize="15"/>
+                <ComboBox Height="25" Margin="5" ItemsSource="{Binding commViewModel.Items}" SelectedValue="{Binding addDataViewModel.SelectedItem}" Width="200" HorizontalAlignment="Right"/>
+            </Grid>
+
+            <Grid>
+                <TextBlock Text="金额" VerticalAlignment="Center" Margin="5" FontSize="15" />
+                <TextBox Height="25" Margin="5" Width="200" HorizontalAlignment="Right"  Text="{Binding addDataViewModel.Amount}"/>
+            </Grid>
+
+            <Grid>
+                <TextBlock Text="备注信息" VerticalAlignment="Center" Margin="5" FontSize="15" />
+                <TextBox Height="25" Margin="5" Width="200" HorizontalAlignment="Right"  Text="{Binding addDataViewModel.Remarks}"/>
+            </Grid>
+
+            <Button Content="确定" Height="25" Margin="5" Command="{Binding addDataViewModel.Cli}"/>
+            
+        </StackPanel>
+            <!--<TextBlock Text="ADD"  Margin="5" />-->
+
+    </Grid>
+</UserControl>
