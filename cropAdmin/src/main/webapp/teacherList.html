@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <style>
+        body {
+            background-color: darkgray;
+        }
+
+
+        .d1 {
+            border: 2px double;
+            margin-top: 5%;
+            width: 200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        table, td {
+            border: 1px solid;
+        }
+
+        table {
+            width: 300px;
+            margin: auto;
+        }
+    </style>
+    <script>
+        window.onload = function () {
+            loadData()
+        }
+
+        function loadData() {
+            $.get("Teacher", {"par":"getAll"},function (data) {
+                $("tr").remove()
+                let al = $.parseJSON(data)
+                $("#t1").append(($("<tr>").append(
+                    $("<td>").append("Teacher_ID"),
+                    $("<td>").append("姓名"),
+                    $("<td>").append("年龄"),
+                    $("<td>").append("总时间")
+                )))
+                al.forEach(function (v, i) {
+                    let tr = $("<tr>")
+                    let a=$("<a>")
+                    a.attr('href',"teacher.html?teacher_ID="+v.teacher_ID)
+                    a.text(v.name)
+                    tr.append(($("<td>")).append(v.teacher_ID))
+                    tr.append(($("<td>")).append(a))
+                    tr.append(($("<td>")).append(v.age))
+                    tr.append(($("<td>")).append(v.total_min))
+                    $("#t1").append(tr)
+                })
+            })
+        }
+
+        function insert() {
+            let par = {
+                name: $("#fname").val(),
+                age: $("#fage").val()
+            }
+            $.post("Teacher", par, function (data) {
+                loadData()
+                alert(data + "条数据增加")
+
+            })
+        }
+
+    </script>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="table" id="table">
+    <table id="t1">
+
+    </table>
+</div>
+<div class="d1">
+    <form>
+        <label>添加老师<br/>
+            姓名<input type="text" name="tName" id="fname"/><br/>
+            年龄<input type="text" name="tAge" id="fage"/><br/>
+            <input type="button" value="增加" onclick="insert()">
+            <input type="reset" value="重置" >
+            <input type="button" value="刷新" onclick="loadData()">
+        </label>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>教师信息</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <style>
+        body {
+            background-color: darkgray;
+        }
+
+
+        div {
+
+            margin-top: 5%;
+            width: 200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        table, td ,tr{
+            border: 1px solid;
+        }
+
+        table {
+            width: 300px;
+            margin: auto;
+        }
+    </style>
+    <script>
+        window.onload = function () {
+            console.log("123")
+            loadDate1()
+        }
+
+        function getPar() {
+            return location.href.split("=")[1]
+
+        }
+
+        function loadDate1() {
+            $.get("Teacher", {"par": "selectOne", "teacher_ID": getPar()}, function (data) {
+                let teacher = $.parseJSON(data)
+                $("table").append(($('<tr>')).append(
+                    "Teacher_ID:     " + teacher.teacher_ID + "</br>" +
+                    "Teacher name:   " + teacher.name + "</br>" +
+                    "Teacher age:    " + teacher.age + "</br>" +
+                    "Total minits:   " + teacher.total_min + "</br>" +
+                    "Total classes:  " + teacher.classes.length + "</br>" +
+                    "Classes:"
+                ))
+                teacher.classes.forEach(function (v, i) {
+                    let tr = $("<tr>")
+                    tr.append(($("<td>")).append(v.class_ID))
+                    tr.append(($("<td>")).append(v.name))
+                    tr.append(($("<td>")).append(v.school_ID))
+                    tr.append(($("<td>")).append(v.finished))
+                    tr.append(($("<td>")).append(v.class_time))
+                    $("table").append(tr)
+                })
+            })
+        }
+    </script>
+</head>
+<script>
+
+</script>
+<body>
+<div>
+    <table id="tb1">
+
+    </table>
+</div>
+<button onclick="loadDate1()">刷新</button>
+</body>
+</html>

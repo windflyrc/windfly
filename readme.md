@@ -1,3 +1,17 @@
+# windfly 仓库目录总览
+
+本仓库按项目分目录存放个人编程练习与小项目：
+
+- `Rentel/`：C# WPF 项目
+- `lrs/`：Web / Python 练习项目
+- `majiang/`：前端麻将游戏与动态表格练习（已补齐 `t2.html`）
+- `majiang-go/`：Go 版麻将游戏与胡牌算法
+- `majiang-java/`：Java 版麻将游戏与胡牌算法
+- `water-sort-java/`：Java 倒水排序益智求解器（`com.aichi`）
+- `cropAdmin/`：爱中文管理系统（Java Maven + Servlet + SQLite）
+
+---
+
 # 项目文档
 
 ## 项目结构
