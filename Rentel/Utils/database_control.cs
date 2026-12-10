@@ -14,13 +14,84 @@ namespace Rentel.Utils
     // 数据库操作类
     public class Database_control
     {
+        private static readonly object _initLock = new object();
+        private static bool _initialized = false;
+
+        private static string GetDbPath()
+        {
+            return System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "rent.db");
+        }
+
         // 创建一个数据库连接
         private SQLiteConnection Conn()
         {
-            // 数据库连接字符串
-            string connectionString = "Data Source=C:\\file\\Programing\\c sharp\\rent.db";
+            EnsureDatabaseInitialized();
+            string connectionString = $"Data Source={GetDbPath()};Version=3;";
             SQLiteConnection conn = new SQLiteConnection(connectionString);
             return conn;
+        }
+
+        /// <summary>
+        /// 首次连接时自动创建 SQLite 数据库文件及表结构
+        /// </summary>
+        public static void EnsureDatabaseInitialized()
+        {
+            if (_initialized) return;
+            lock (_initLock)
+            {
+                if (_initialized) return;
+                string dbPath = GetDbPath();
+                string dir = System.IO.Path.GetDirectoryName(dbPath);
+                if (!string.IsNullOrEmpty(dir) && !System.IO.Directory.Exists(dir))
+                {
+                    System.IO.Directory.CreateDirectory(dir);
+                }
+                if (!System.IO.File.Exists(dbPath))
+                {
+                    SQLiteConnection.CreateFile(dbPath);
+                }
+
+                string[] ddlStatements =
+                {
+                    @"CREATE TABLE IF NOT EXISTS Rooms (
+                        ID INTEGER PRIMARY KEY UNIQUE NOT NULL,
+                        Room_number INTEGER,
+                        Room_size INTEGER,
+                        Room_type INTEGER
+                    );",
+                    @"CREATE TABLE IF NOT EXISTS Contract (
+                        ID NUMERIC PRIMARY KEY UNIQUE NOT NULL,
+                        Start_date DATE,
+                        Payment_day INTEGER,
+                        Duration INTEGER,
+                        Rental INTEGER,
+                        Deposit INTEGER,
+                        Payment_type INTEGER,
+                        Room_number INTEGER
+                    );",
+                    @"CREATE TABLE IF NOT EXISTS Payment (
+                        ID INTEGER PRIMARY KEY UNIQUE NOT NULL,
+                        Contract_number NUMERIC,
+                        Amount INTEGER,
+                        Payment_date DATE,
+                        Remarks TEXT,
+                        Add_date DATE
+                    );"
+                };
+
+                using (SQLiteConnection conn = new SQLiteConnection($"Data Source={dbPath};Version=3;"))
+                {
+                    conn.Open();
+                    foreach (string sql in ddlStatements)
+                    {
+                        using (SQLiteCommand cmd = new SQLiteCommand(sql, conn))
+                        {
+                            cmd.ExecuteNonQuery();
+                        }
+                    }
+                }
+                _initialized = true;
+            }
         }
         
         /// <summary>

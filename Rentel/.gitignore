@@ -1,0 +1,19 @@
+# Build & NuGet artifacts
+bin/
+obj/
+packages/
+TestResults/
+
+# Visual Studio user / IDE files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Temporary signing keys & local databases
+*.pfx
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
